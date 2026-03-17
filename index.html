@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hudson & Crane Operations Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #faf9f5;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background-color: #ffffff;
+            padding: 24px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: #1f2937;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            color: #6b7280;
+            margin-top: 8px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        
+        .upload-section {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 32px;
+            margin-bottom: 24px;
+            border: 2px dashed #d1d5db;
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+        
+        .upload-section:hover {
+            border-color: #d97757;
+        }
+        
+        .upload-section.dragover {
+            border-color: #d97757;
+            background-color: #fef7f0;
+        }
+        
+        .sample-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            background-color: #d97757;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        
+        .btn:hover {
+            background-color: #c2653f;
+        }
+        
+        .btn:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+        
+        .btn-secondary {
+            background-color: #6b7280;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #4b5563;
+        }
+        
+        .results-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 24px;
+        }
+        
+        .results-panel {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 24px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .panel-header {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #d97757;
+            padding-bottom: 8px;
+        }
+        
+        .email-item, .task-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 12px;
+            background-color: #fafafa;
+        }
+        
+        .priority-high { border-left: 4px solid #ef4444; }
+        .priority-medium { border-left: 4px solid #f59e0b; }
+        .priority-low { border-left: 4px solid #10b981; }
+        
+        .lead-hot { background-color: #fef2f2; }
+        .lead-warm { background-color: #fffbeb; }
+        .lead-cold { background-color: #f0fdf4; }
+        
+        .email-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .category-tag {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            background-color: #e5e7eb;
+            color: #374151;
+        }
+        
+        .priority-badge {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .lead-score {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-left: 8px;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+        }
+        
+        .loading.show {
+            display: block;
+        }
+        
+        .task-checkbox {
+            margin-right: 8px;
+        }
+        
+        .task-completed {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        
+        @media (max-width: 768px) {
+            .results-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sample-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Hudson & Crane Operations Assistant</h1>
+        <p>AI-powered email analysis and task management for interior design operations</p>
+    </div>
+    
+    <div class="container">
+        <div class="upload-section" id="uploadSection">
+            <h3>Email Analysis</h3>
+            <p>Upload email files or try our sample emails to see AI-powered analysis in action</p>
+            
+            <div class="sample-buttons">
+                <button class="btn" id="loadSampleBtn">Load Sample Emails</button>
+                <button class="btn btn-secondary" id="clearBtn">Clear Results</button>
+            </div>
+        </div>
+        
+        <div class="loading" id="loading">
+            <h3>🤖 AI is analyzing emails...</h3>
+            <p>Categorizing communications, scoring leads, and generating tasks</p>
+        </div>
+        
+        <div class="results-container" id="results" style="display: none;">
+            <div class="results-panel">
+                <div class="panel-header">📧 Email Analysis</div>
+                <div id="emailResults"></div>
+            </div>
+            
+            <div class="results-panel">
+                <div class="panel-header">✅ Generated Tasks</div>
+                <div id="taskResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const loadSampleBtn = document.getElementById('loadSampleBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+        const emailResults = document.getElementById('emailResults');
+        const taskResults = document.getElementById('taskResults');
+
+        async function loadSampleEmails() {
+            try {
+                loadSampleBtn.disabled = true;
+                loading.classList.add('show');
+                results.style.display = 'none';
+
+                // Get sample emails
+                const response = await fetch('/api/sample-emails');
+                const data = await response.json();
+                
+                // Analyze emails
+                const analysisResponse = await fetch('/analyze-emails', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ emails: data.emails })
+                });
+                
+                const analysis = await analysisResponse.json();
+                
+                // Generate tasks
+                const tasksResponse = await fetch('/generate-tasks', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ analysis: analysis })
+                });
+                
+                const tasks = await tasksResponse.json();
+                
+                displayResults(data.emails, analysis, tasks);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Analysis failed. Please try again.');
+            } finally {
+                loadSampleBtn.disabled = false;
+                loading.classList.remove('show');
+            }
+        }
+
+        function displayResults(emails, analysis, tasks) {
+            // Display email analysis
+            emailResults.innerHTML = '';
+            
+            if (analysis.analyzed_emails) {
+                analysis.analyzed_emails.forEach((email, index) => {
+                    const originalEmail = emails[index];
+                    const emailDiv = document.createElement('div');
+                    emailDiv.className = `email-item priority-${email.priority}`;
+                    
+                    if (email.lead_score && email.lead_score !== 'n/a') {
+                        emailDiv.classList.add(`lead-${email.lead_score}`);
+                    }
+                    
+                    emailDiv.innerHTML = `
+                        <div class="email-header">
+                            <strong>From: ${originalEmail.sender}</strong>
+                            <div>
+                                <span class="priority-badge priority-${email.priority}">${email.priority}</span>
+                                ${email.lead_score && email.lead_score !== 'n/a' ? 
+                                    `<span class="lead-score lead-${email.lead_score}">${email.lead_score} lead</span>` : ''}
+                            </div>
+                        </div>
+                        <div><strong>Subject:</strong> ${originalEmail.subject}</div>
+                        <div class="category-tag">${email.category.replace('_', ' ')}</div>
+                        <p style="margin: 8px 0; font-size: 14px; color: #6b7280;">${email.summary}</p>
+                        ${email.key_details.budget_mentioned !== 'none' ? 
+                            `<div><strong>Budget:</strong> ${email.key_details.budget_mentioned}</div>` : ''}
+                        ${email.key_details.timeline !== 'none' ? 
+                            `<div><strong>Timeline:</strong> ${email.key_details.timeline}</div>` : ''}
+                        ${email.key_details.project_scope !== 'none' ? 
+                            `<div><strong>Scope:</strong> ${email.key_details.project_scope}</div>` : ''}
+                    `;
+                    
+                    emailResults.appendChild(emailDiv);
+                });
+            }
+            
+            // Display generated tasks
+            taskResults.innerHTML = '';
+            
+            if (tasks.tasks) {
+                tasks.tasks.forEach((task, index) => {
+                    const taskDiv = document.createElement('div');
+                    taskDiv.className = `task-item priority-${task.priority}`;
+                    
+                    taskDiv.innerHTML = `
+                        <div style="display: flex; align-items: flex-start;">
+                            <input type="checkbox" class="task-checkbox" id="task-${index}" 
+                                   onchange="toggleTask(${index})">
+                            <div id="task-content-${index}" style="flex: 1;">
+                                <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 8px;">
+                                    <strong>${task.title}</strong>
+                                    <span class="priority-badge priority-${task.priority}">${task.priority}</span>
+                                </div>
+                                <p style="color: #6b7280; margin: 4px 0;">${task.description}</p>
+                                <div style="font-size: 12px; color: #9ca3af;">
+                                    <span>Due: ${task.deadline}</span> | 
+                                    <span>Time: ${task.estimated_time}</span> |
+                                    <span>Category: ${task.category.replace('_', ' ')}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    taskResults.appendChild(taskDiv);
+                });
+            }
+            
+            results.style.display = 'grid';
+        }
+
+        function toggleTask(index) {
+            const checkbox = document.getElementById(`task-${index}`);
+            const content = document.getElementById(`task-content-${index}`);
+            
+            if (checkbox.checked) {
+                content.classList.add('task-completed');
+            } else {
+                content.classList.remove('task-completed');
+            }
+        }
+
+        function clearResults() {
+            results.style.display = 'none';
+            emailResults.innerHTML = '';
+            taskResults.innerHTML = '';
+        }
+
+        // Event listeners
+        loadSampleBtn.addEventListener('click', loadSampleEmails);
+        clearBtn.addEventListener('click', clearResults);
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+[
+  {
+    "sender": "sarah.martinez@gmail.com",
+    "subject": "Kitchen Renovation - Full House Redesign",
+    "body": "Hi Hudson & Crane team, I'm looking to do a complete renovation of our 3,500 sq ft home in Westfield. We have a budget of around $150,000-200,000 and would like to start planning in the next month. The kitchen is our priority but we'd also like to update the master suite and living areas. When would be a good time for an initial consultation? We're hoping to complete everything before the holidays. Best regards, Sarah",
+    "timestamp": "2024-01-15T09:30:00Z",
+    "email_type": "client_inquiry"
+  },
+  {
+    "sender": "orders@westelmfurniture.com",
+    "subject": "Order Confirmation #WE-8847 - Johnson Dining Set",
+    "body": "Order Confirmation: Your recent order for the Johnson project has been confirmed. Items: Mid-Century Dining Table (Walnut), 6x Dining Chairs (Navy Velvet). Total: $3,247.50. Estimated delivery: March 15-18, 2024. Tracking information will be sent once items ship. Questions? Contact our support team.",
+    "timestamp": "2024-01-14T14:22:00Z",
+    "email_type": "order_confirmation"
+  },
+  {
+    "sender": "mike.thompson@contractorsplus.com",
+    "subject": "Delayed Timeline - Patterson Master Bath Project",
+    "body": "Hi team, we've hit a snag with the Patterson bathroom renovation. The custom vanity delivery has been pushed back 3 weeks due to material shortages. New completion date is now April 12th instead of March 22nd. I'll need to coordinate with the tile installers to reschedule. Can someone update the client? I'm on another job site until Friday. Thanks, Mike",
+    "timestamp": "2024-01-14T16:45:00Z",
+    "email_type": "vendor_update"
+  },
+  {
+    "sender": "jennifer.wong@gmail.com",
+    "subject": "Office Design Consultation Request",
+    "body": "Hello, I run a small law firm downtown and we're looking to redesign our office space. It's about 1,200 sq ft and we need it to feel more modern and professional for client meetings. Budget is flexible but probably around $30,000-50,000. Would love to set up a consultation to discuss ideas. We're not in a huge rush but would like to get started within the next 2-3 months. Jennifer Wong, Wong & Associates",
+    "timestamp": "2024-01-13T11:15:00Z",
+    "email_type": "client_inquiry"
+  },
+  {
+    "sender": "shipping@restoration-hardware.com",
+    "subject": "Delivery Update - Mitchell Living Room Order",
+    "body": "Delivery Notification: Your order for the Mitchell project is scheduled for delivery on January 18th between 10am-2pm. Items include: Leather Sectional Sofa, Coffee Table, 2x Side Tables. Please ensure someone is available to receive the delivery. Our team will call 30 minutes before arrival. Special handling required for the sectional due to narrow doorway noted in delivery instructions.",
+    "timestamp": "2024-01-12T09:00:00Z",
+    "email_type": "vendor_update"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "client_name": "Johnson Family",
+    "project_phase": "design",
+    "budget_range": "$75,000-100,000",
+    "timeline": "March 2024 completion"
+  },
+  {
+    "client_name": "Patterson Residence", 
+    "project_phase": "ordering",
+    "budget_range": "$125,000-150,000",
+    "timeline": "April 2024 completion"
+  },
+  {
+    "client_name": "Mitchell Home",
+    "project_phase": "delivery",
+    "budget_range": "$60,000-80,000", 
+    "timeline": "January 2024 completion"
+  },
+  {
+    "client_name": "Wong & Associates",
+    "project_phase": "lead",
+    "budget_range": "$30,000-50,000",
+    "timeline": "Spring 2024"
+  }
+]
